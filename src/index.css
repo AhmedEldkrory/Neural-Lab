@@ -1,0 +1,240 @@
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+ * Neural Lab design tokens.
+ *
+ * One place defines the whole identity. Tailwind reads these variables (see
+ * tailwind.config.js) and the 3D scene reads the same colours as hex from
+ * src/lib/colors.ts — tests/theme.test.ts fails if the two lists ever drift.
+ *
+ * Values are "R G B" triplets so Tailwind's `/40` opacity modifiers still work.
+ * Warm Graphite × Burnt Orange × Muted Gold × Sage × Warm Ivory.
+ * ------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces — a cool-neutral graphite stack, warm enough to feel like paper metal. */
+  --lab-bg: 23 28 25; /* #171C19  app canvas */
+  --lab-surface: 32 37 34; /* #202522  chrome: sidebar, top bar */
+  --lab-panel: 41 47 42; /* #292F2A  panels, cards */
+  --lab-raised: 50 58 52; /* #323A34  hover, wells, menus */
+  --lab-well: 26 31 28; /* #1A1F1C  inputs sit *into* these */
+  --lab-border: 61 70 63; /* #3D463F  hairlines */
+  --lab-border-strong: 82 92 83; /* #525C53  focused hairlines */
+
+  /* Type */
+  --lab-text: 217 211 197; /* #D9D3C5  warm ivory */
+  --lab-dim: 175 173 160; /* #AFADA0  secondary copy */
+  --lab-muted: 146 151 143; /* #92978F  labels, axes */
+
+  /* Accents — ember is the interface, gold the highlight, sage the good news. */
+  --lab-accent: 217 130 75; /* #D9824B  burnt orange */
+  --lab-accent-deep: 122 68 38; /* #7A4426  tints, tracks */
+  --lab-gold: 214 184 90; /* #D6B85A  muted gold */
+  --lab-gold-deep: 116 100 45; /* #74642D */
+  --lab-sage: 131 166 155; /* #83A69B  sage green */
+  --lab-sage-deep: 69 92 85; /* #455C55 */
+  --lab-danger: 196 86 74; /* #C4564A  warm brick */
+  --lab-danger-deep: 108 46 40; /* #6C2E28 */
+
+  /* Elevation — soft, warm-black, never glowing. */
+  --shadow-panel: 0 1px 0 0 rgb(217 211 197 / 0.045) inset, 0 14px 30px -22px rgb(0 0 0 / 0.9);
+  --shadow-lift: 0 1px 0 0 rgb(217 211 197 / 0.06) inset, 0 26px 60px -28px rgb(0 0 0 / 0.95);
+  --shadow-well: 0 1px 2px 0 rgb(0 0 0 / 0.35) inset;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 0.84, 0.28, 1);
+  --ease-in-out: cubic-bezier(0.62, 0.02, 0.34, 1);
+  --dur-fast: 130ms;
+  --dur-base: 220ms;
+
+  /* Type stacks — Tailwind's font-* utilities read these, so a font swap is one line. */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Canvas wash — the same hues as the palette, used at a whisper. */
+  --wash-ember: rgb(217 130 75 / 0.055);
+  --wash-sage: rgb(131 166 155 / 0.05);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-lab-bg font-sans text-lab-text antialiased;
+    /* A faint measurement grid plus two quiet washes: a workbench surface, not a
+       decorative gradient. Kept under 3% contrast so it never competes with data. */
+    background-image:
+      linear-gradient(to right, rgb(217 211 197 / 0.022) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(217 211 197 / 0.022) 1px, transparent 1px),
+      radial-gradient(900px 520px at 8% -14%, var(--wash-ember), transparent 62%),
+      radial-gradient(760px 460px at 98% 108%, var(--wash-sage), transparent 58%);
+    background-size:
+      96px 96px,
+      96px 96px,
+      100% 100%,
+      100% 100%;
+    background-attachment: fixed;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold;
+    letter-spacing: -0.011em;
+  }
+
+  ::selection {
+    background: rgb(var(--lab-accent) / 0.28);
+    color: rgb(var(--lab-text));
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--lab-border)) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgb(var(--lab-border));
+    border: 2px solid transparent;
+    background-clip: content-box;
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--lab-border-strong));
+    background-clip: content-box;
+  }
+
+  /* Numeric controls read like instrument dials: mono, tabular, sunken. */
+  input[type='number'],
+  input[type='text'],
+  select,
+  textarea {
+    @apply rounded-control border border-lab-border bg-lab-well px-2 py-1.5 font-mono text-[12.5px] text-lab-text outline-none transition;
+    box-shadow: var(--shadow-well);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type='number']:focus,
+  input[type='text']:focus,
+  select:focus,
+  textarea:focus {
+    @apply border-lab-accent/70;
+    box-shadow:
+      var(--shadow-well),
+      0 0 0 3px rgb(var(--lab-accent) / 0.16);
+  }
+
+  input[type='number']:disabled,
+  input[type='text']:disabled,
+  select:disabled {
+    @apply border-lab-border/60 bg-lab-bg/60 text-lab-muted;
+    cursor: not-allowed;
+  }
+
+  select option {
+    @apply bg-lab-panel text-lab-text;
+  }
+
+  input[type='range'] {
+    @apply h-[3px] w-full cursor-pointer appearance-none rounded-full bg-lab-raised;
+    box-shadow: var(--shadow-well);
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    @apply h-3.5 w-3.5 appearance-none rounded-full border border-lab-accent/70 bg-lab-text;
+    box-shadow: 0 0 0 3px rgb(var(--lab-accent) / 0.14);
+  }
+
+  input[type='range']::-moz-range-thumb {
+    @apply h-3.5 w-3.5 rounded-full border border-lab-accent/70 bg-lab-text;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid rgb(var(--lab-accent) / 0.85);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* The workhorse card: flat graphite, one hairline, a single top highlight. No
+     glass, no glow — panels stack by value, not by blur. */
+  .panel {
+    @apply rounded-card border border-lab-border/70 bg-lab-panel/85;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .panel-raised {
+    @apply rounded-card border border-lab-border bg-lab-raised/70;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .chip {
+    @apply rounded-control border border-lab-border/70 bg-lab-well px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-lab-dim;
+  }
+
+  /* Section labels: mono, wide-tracked, uppercase — the instrument legend voice. */
+  .label-xs {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-lab-muted;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Hairline separator between groups of controls. */
+  .rule {
+    @apply h-px w-full bg-lab-border/60;
+  }
+
+  .field-help {
+    @apply mt-1 text-[11px] leading-snug text-lab-muted;
+  }
+
+  /* Recharts is styled through CSS so the chart tokens live in one place. */
+  .recharts-cartesian-axis-tick text {
+    fill: rgb(var(--lab-muted));
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .recharts-cartesian-axis-line,
+  .recharts-cartesian-axis-tick-line {
+    stroke: rgb(var(--lab-border));
+  }
+
+  .recharts-tooltip-wrapper {
+    @apply rounded-control border border-lab-border bg-lab-panel/95 px-2 py-1 font-mono text-[11px] tabular-nums text-lab-text;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .recharts-reference-line line {
+    stroke: rgb(var(--lab-sage) / 0.7);
+  }
+}
