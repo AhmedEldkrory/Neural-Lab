@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171C19" />
+    <meta
+      name="description"
+      content="Neural Lab — an interactive 3D neural network simulator with a real backpropagation engine and an XOR challenge."
+    />
+    <title>Neural Lab — 3D Neural Network Simulator</title>
+    <style>
+      html,
+      body,
+      #root {
+        height: 100%;
+        margin: 0;
+        /* Matches --lab-bg in src/index.css: no white flash before the bundle lands. */
+        background: #171c19;
+        color: #d9d3c5;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

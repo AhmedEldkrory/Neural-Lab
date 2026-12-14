@@ -1,0 +1,38 @@
+# Dependencies and generated bundles
+/node_modules/
+/dist/
+/coverage/
+/.vite/
+*.tsbuildinfo
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.npmrc
+.netrc
+.aws/
+.codex/
+.agents/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+*.tmp
+*.local
+
+# Keep only the final technical report PDF in docs/output
+/Neural_Lab_Technical_Report_Revised.docx
+/Neural_Lab_Technical_Report_Revised.pdf
+/docs/output/*
+!/docs/output/Artificial_Neural_Network_Lab_Technical_Report.pdf
